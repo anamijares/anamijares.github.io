@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ana Mijares | storyboard, production, media</title>
+<meta name="description" content="Ana Mijares: storyboards, gestures, animation and visual development. Rhode Island School of Design & Brown University.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Bricolage+Grotesque:wght@400;600&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#8b162b;--rose:#f9b6b8;--latte:#f6f3cf;--pear:#c6b63b;--sienna:#f37521;--arctic:#bad2e8;--cobalt:#2f5fc4;--sun:#f3b72b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--latte);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+/* paper grain over everything */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;mix-blend-mode:multiply;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hand{font-family:'Gochi Hand','Comic Sans MS',cursive}
+.disp{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase}
+
+/* nav: stamped paper labels */
+header{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;flex-wrap:wrap;gap:6px 8px;padding:10px 14px 20px;background:linear-gradient(var(--latte) 60%,transparent)}
+header a{--r:-2deg;font-family:'Gochi Hand',cursive;font-size:17px;text-decoration:none;padding:0 12px;background:var(--rose);border:2px dashed var(--ink);transform:rotate(var(--r));transition:transform .2s,background .2s}
+header a:nth-child(even){--r:1.5deg;background:var(--arctic)}
+header a:nth-child(3n){--r:-.6deg;background:var(--pear)}
+header a:hover{transform:rotate(0) scale(1.08);background:var(--sienna);color:var(--latte)}
+
+/* papel picado */
+.picado{position:relative;height:120px;margin:0 -2vw;padding-top:62px}
+.picado::before{content:"";position:absolute;left:0;right:0;top:64px;border-top:3px solid var(--ink)}
+.picado div{display:flex;justify-content:space-around}
+.flag{width:7.4vw;min-width:46px;height:92px;margin-top:-4px;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate;animation-delay:var(--d);
+background:radial-gradient(circle at 50% 36%,var(--latte) 0 6px,transparent 7px),radial-gradient(circle at 24% 62%,var(--latte) 0 3px,transparent 4px),radial-gradient(circle at 76% 62%,var(--latte) 0 3px,transparent 4px),radial-gradient(circle at 50% 70%,var(--latte) 0 3px,transparent 4px),var(--c);
+clip-path:polygon(0 0,100% 0,100% 82%,87.5% 100%,75% 82%,62.5% 100%,50% 82%,37.5% 100%,25% 82%,12.5% 100%,0 82%)}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+/* hero */
+#home{padding:0 5vw 40px}
+.label{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;max-width:1100px;margin:0 auto;border:4px solid var(--ink);padding:20px 22px;outline:2px solid var(--ink);outline-offset:6px;background:rgba(246,243,207,.6)}
+.vert{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:15px;border-left:2px solid var(--ink);padding-right:8px;white-space:nowrap}
+.vert.r{transform:none;border-left:0;border-right:2px solid var(--ink);padding:0 0 0 8px}
+h1{margin:0;font-size:clamp(66px,15vw,210px);line-height:.82;letter-spacing:.01em}
+h1 span{display:inline-block;animation:boil .6s steps(1) infinite}
+h1 span:nth-child(2n){animation-delay:-.2s}h1 span:nth-child(3n){animation-delay:-.4s}
+h1 .gap{width:.28em}
+@keyframes boil{0%{transform:rotate(-1.6deg) translate(0,0)}33%{transform:rotate(1.2deg) translate(2px,-2px)}66%{transform:rotate(-.8deg) translate(-2px,2px)}}
+.bar{margin-top:14px;border:3px solid var(--ink);padding:2px 12px;font-size:clamp(18px,3vw,34px);letter-spacing:.14em;text-align:center}
+.hero2{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:center;max-width:1100px;margin:34px auto 0}
+.welcome{width:min(360px,80vw);mix-blend-mode:multiply;transform:rotate(-2deg)}
+.note{position:relative;background:var(--sun);color:var(--ink);padding:22px 26px;max-width:290px;font-size:24px;line-height:1.15;transform:rotate(2deg);box-shadow:4px 5px 0 var(--ink)}
+.tape{position:absolute;width:92px;height:28px;background:rgba(243,117,33,.6);clip-path:polygon(0 0,5% 25%,0 50%,5% 75%,0 100%,100% 100%,95% 75%,100% 50%,95% 25%,100% 0)}
+
+/* tile band */
+.tiles{display:flex;gap:8px;padding:30px 3vw;justify-content:center;flex-wrap:wrap}
+.tiles svg{width:clamp(46px,7vw,84px);height:auto;perspective:300px;box-shadow:3px 4px 0 rgba(139,22,43,.5);animation:flip 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes flip{0%,80%,100%{transform:rotateY(0)}90%{transform:rotateY(180deg)}}
+
+/* paper sheets */
+.sheet{position:relative;margin:0 3vw 56px;padding:70px 4vw 46px;background:var(--bg,var(--latte));transform:rotate(var(--r,0deg));border-radius:2% 1% 2.5% 1.5%/1.5% 2.5% 1% 2%;box-shadow:6px 7px 0 var(--ink);border:3px solid var(--ink)}
+.sheet::before{content:"";position:absolute;inset:8px;border:2px dashed var(--ink);border-radius:inherit;pointer-events:none;opacity:.55}
+.sheet .tape{top:-14px;left:7%;transform:rotate(-5deg)}
+.ttl{position:relative;display:inline-block;margin:0 0 30px;padding:2px 24px;border:4px solid var(--ink);outline:2px solid var(--ink);outline-offset:5px;background:var(--latte);font-size:clamp(42px,8vw,100px);line-height:1.02;transform:rotate(-1.5deg)}
+.yr{font-family:'Gochi Hand',cursive;font-size:28px;margin:0 0 26px 14px;display:inline-block;transform:rotate(-4deg)}
+.hint{font-family:'Gochi Hand',cursive;font-size:24px;margin:0 0 26px;max-width:36ch}
+
+/* reel */
+.reel{display:block;position:relative;max-width:900px;aspect-ratio:16/9;background:var(--ink);border:4px solid var(--ink);text-decoration:none;overflow:hidden;box-shadow:6px 7px 0 var(--sienna);transform:rotate(.8deg)}
+.reel::before,.reel::after{content:"";position:absolute;top:0;bottom:0;width:26px;z-index:2;background:repeating-linear-gradient(var(--ink) 0 14px,var(--latte) 14px 26px)}
+.reel::before{left:0}.reel::after{right:0}
+.bars{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--sienna) 0 60px,var(--rose) 60px 120px,var(--pear) 120px 180px,var(--arctic) 180px 240px);animation:pan 5s linear infinite}
+@keyframes pan{to{background-position:-240px 0}}
+.play{position:absolute;left:50%;top:50%;width:100px;height:100px;margin:-50px 0 0 -50px;z-index:3;border-radius:50%;background:var(--latte);border:4px solid var(--ink);display:grid;place-items:center;transition:transform .25s}
+.play::after{content:"";width:32px;height:36px;margin-left:9px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.reel:hover .play{transform:scale(1.14) rotate(-8deg)}
+.reel span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;background:var(--latte);border:2px dashed var(--ink);padding:0 14px;font-family:'Gochi Hand',cursive;font-size:20px;white-space:nowrap}
+
+/* storyboards */
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px 24px;counter-reset:p}
+.panel{counter-increment:p}
+.panel:nth-child(odd){transform:rotate(-1.2deg)}.panel:nth-child(even){transform:rotate(1deg)}
+.fr{position:relative;aspect-ratio:4/3;background:var(--latte);border:3px solid var(--ink);outline-offset:5px;animation:beat 7.2s infinite;animation-delay:calc(var(--i)*1.2s - 7.2s);overflow:hidden}
+.fr::before{content:"";position:absolute;width:42%;height:60%;left:var(--x);bottom:0;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.fr::after{content:counter(p);position:absolute;left:0;top:0;background:var(--ink);color:var(--latte);padding:0 10px;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:20px}
+.panel p{margin:8px 0 0;font-family:'Gochi Hand',cursive;font-size:19px}
+@keyframes beat{0%,15%{outline:4px solid var(--sienna)}16%,100%{outline:4px solid transparent}}
+
+/* gestures */
+.gest{display:block;width:100%;max-width:980px;background:var(--latte);border:3px solid var(--ink);transform:rotate(-.6deg)}
+.gest path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s ease-in-out infinite;animation-delay:calc(var(--d)*.35s)}
+.gest .h{stroke:var(--sienna);stroke-width:7}
+@keyframes draw{0%{stroke-dashoffset:1}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+
+/* flipbook */
+.book{max-width:860px;background:var(--latte);border:4px solid var(--ink);padding:14px;box-shadow:6px 7px 0 var(--sienna);transform:rotate(.5deg)}
+.book img#fl{display:block;width:100%;aspect-ratio:166/104;object-fit:cover;border:3px solid var(--ink);background:var(--rose)}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;font-family:'Gochi Hand',cursive;font-size:20px}
+.ctl input{flex:1;min-width:150px;accent-color:var(--ink)}
+button{font:inherit;color:var(--ink);background:var(--rose);border:2px dashed var(--ink);padding:0 16px;cursor:pointer;transition:background .2s}
+button:hover{background:var(--sun)}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:8px}
+.thumbs img{height:46px;border:2px solid var(--ink);cursor:pointer;opacity:.7}
+.thumbs img.on{opacity:1;outline:3px solid var(--sienna)}
+
+/* visual development */
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin-bottom:34px}
+.chip{aspect-ratio:1;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Gochi Hand',cursive;font-size:22px;line-height:1.1;border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);transform:rotate(var(--r));transition:transform .25s}
+.chip small{font-family:'Bricolage Grotesque',sans-serif;font-size:13px}
+.chip:hover{transform:rotate(0) translateY(-8px)}
+.mosaic{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px;max-width:760px}
+.mosaic svg{width:100%;height:auto;box-shadow:3px 4px 0 rgba(139,22,43,.5);transition:transform .5s}
+.mosaic svg:hover{transform:rotateY(180deg) scale(1.05)}
+
+/* about + contact */
+.about{display:flex;flex-wrap:wrap;gap:30px 5vw;align-items:center}
+.about .txt{flex:1 1 280px;max-width:36ch;font-size:19px;font-weight:600}
+.frame-tile{flex:0 0 220px;height:260px;border:4px solid var(--ink);transform:rotate(2deg);box-shadow:5px 6px 0 var(--ink);background:var(--rose);display:grid;place-items:center;text-align:center;font-family:'Gochi Hand',cursive;font-size:22px;padding:14px}
+.links{display:flex;flex-wrap:wrap;gap:18px}
+.links a{--r:-2deg;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:28px;text-decoration:none;padding:2px 24px;border:3px solid var(--ink);outline:2px solid var(--ink);outline-offset:4px;background:var(--latte);transform:rotate(var(--r));transition:transform .2s,background .2s}
+.links a:nth-child(even){--r:2deg;background:var(--sun)}
+.links a:hover{transform:rotate(0) scale(1.06);background:var(--sienna);color:var(--latte)}
+footer{padding:20px 6vw 60px;text-align:center;font-family:'Gochi Hand',cursive;font-size:20px}
+
+@media (max-width:640px){.label{grid-template-columns:1fr}.vert{display:none}.sheet{padding:58px 6vw 40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.gest path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t1" viewBox="0 0 100 100"><rect width="100" height="100" fill="#d23a2a"/><g fill="#f3b72b"><ellipse cx="50" cy="22" rx="9" ry="16"/><ellipse cx="50" cy="22" rx="9" ry="16" transform="rotate(45 50 50)"/><ellipse cx="50" cy="22" rx="9" ry="16" transform="rotate(90 50 50)"/><ellipse cx="50" cy="22" rx="9" ry="16" transform="rotate(135 50 50)"/><ellipse cx="50" cy="22" rx="9" ry="16" transform="rotate(180 50 50)"/><ellipse cx="50" cy="22" rx="9" ry="16" transform="rotate(225 50 50)"/><ellipse cx="50" cy="22" rx="9" ry="16" transform="rotate(270 50 50)"/><ellipse cx="50" cy="22" rx="9" ry="16" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="15" fill="#4a2318"/></symbol>
+<symbol id="t2" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2f5fc4"/><polygon points="50,8 92,50 50,92 8,50" fill="#f3b72b"/><polygon points="50,24 76,50 50,76 24,50" fill="#f9b6b8"/><polygon points="50,38 62,50 50,62 38,50" fill="#8b162b"/><g fill="#f6f3cf"><circle cx="11" cy="11" r="5"/><circle cx="89" cy="11" r="5"/><circle cx="11" cy="89" r="5"/><circle cx="89" cy="89" r="5"/></g></symbol>
+<symbol id="t3" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f3b72b"/><g fill="#2f5fc4"><ellipse cx="50" cy="28" rx="11" ry="20"/><ellipse cx="50" cy="28" rx="11" ry="20" transform="rotate(90 50 50)"/><ellipse cx="50" cy="28" rx="11" ry="20" transform="rotate(180 50 50)"/><ellipse cx="50" cy="28" rx="11" ry="20" transform="rotate(270 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#d23a2a"/></symbol>
+<symbol id="t4" viewBox="0 0 100 100"><rect width="100" height="100" fill="#7a3d9a"/><path d="M50 92V16" stroke="#1b2a4a" stroke-width="4"/><g fill="#1b2a4a"><ellipse cx="36" cy="38" rx="6" ry="15" transform="rotate(-35 36 38)"/><ellipse cx="64" cy="38" rx="6" ry="15" transform="rotate(35 64 38)"/><ellipse cx="36" cy="62" rx="6" ry="15" transform="rotate(-35 36 62)"/><ellipse cx="64" cy="62" rx="6" ry="15" transform="rotate(35 64 62)"/></g></symbol>
+</defs></svg>
+
+<header>
+  <a href="#reel">demo reel</a><a href="#home">home!</a><a href="#storyboards">storyboards</a><a href="#gestures">gestures</a><a href="#animation">animation</a><a href="#visdev">visual development</a><a href="#about">about the artist!</a><a href="#contact">contact me!</a>
+</header>
+
+<div class="picado" aria-hidden="true"><div id="flags"></div></div>
+
+<section id="home">
+  <div class="label">
+    <div class="vert">storyboard | production | media</div>
+    <div>
+      <h1 class="disp" aria-label="Ana Mijares" style="color:var(--ink)"><span>A</span><span>N</span><span>A</span><span class="gap"></span><span>M</span><span>I</span><span>J</span><span>A</span><span>R</span><span>E</span><span>S</span></h1>
+      <div class="bar disp">storyboard | production | media</div>
+    </div>
+    <div class="vert r">moving image 2026</div>
+  </div>
+  <div class="hero2">
+    <img class="welcome" src="images/welcome.jpg" alt="Ana’s ink drawing of herself gesturing next to the word welcome">
+    <div class="note hand"><i class="tape" style="top:-14px;left:60px;transform:rotate(4deg)"></i>Hi! My name is Ana Mijares :)<br>In love with the moving image, a great asset!</div>
+  </div>
+</section>
+
+<div class="tiles" id="tiles" aria-hidden="true"></div>
+
+<section class="sheet" id="reel" style="--bg:var(--latte);--r:-.4deg">
+  <i class="tape"></i>
+  <h2 class="ttl disp">demo reel</h2>
+  <a class="reel" href="https://vimeo.com/anamijares" target="_blank" rel="noopener" aria-label="Watch the demo reel on Vimeo (opens in a new tab)"><div class="bars"></div><div class="play"></div><span>watch on Vimeo</span></a>
+</section>
+
+<section class="sheet" id="storyboards" style="--bg:var(--rose);--r:.5deg">
+  <i class="tape"></i>
+  <h2 class="ttl disp">storyboards</h2><span class="yr">2026</span>
+  <p class="hint">Panels play in order, one beat at a time.</p>
+  <!-- Replace each .fr with <img class="fr" src="images/storyboard-01.jpg" alt="..."> -->
+  <div class="panels">
+    <div class="panel"><div class="fr" style="--i:0;--c:var(--sienna);--x:12%"></div><p>panel 1: add a caption</p></div>
+    <div class="panel"><div class="fr" style="--i:1;--c:var(--arctic);--x:30%"></div><p>panel 2: add a caption</p></div>
+    <div class="panel"><div class="fr" style="--i:2;--c:var(--pear);--x:50%"></div><p>panel 3: add a caption</p></div>
+    <div class="panel"><div class="fr" style="--i:3;--c:var(--ink);--x:20%"></div><p>panel 4: add a caption</p></div>
+    <div class="panel"><div class="fr" style="--i:4;--c:var(--sun);--x:44%"></div><p>panel 5: add a caption</p></div>
+    <div class="panel"><div class="fr" style="--i:5;--c:var(--cobalt);--x:28%"></div><p>panel 6: add a caption</p></div>
+  </div>
+</section>
+
+<section class="sheet" id="gestures" style="--bg:var(--arctic);--r:-.5deg">
+  <i class="tape"></i>
+  <h2 class="ttl disp">gestures</h2><span class="yr">2026</span>
+  <p class="hint">Quick poses, drawn in one pass.</p>
+  <svg class="gest" viewBox="0 0 900 260" role="img" aria-label="Animated gesture drawings">
+    <path pathLength="1" style="--d:0" d="M120 40C150 80 90 120 130 160C150 185 120 215 100 240"/><path pathLength="1" class="h" style="--d:1" d="M100 38a18 18 0 1 0 .1 0"/>
+    <path pathLength="1" style="--d:2" d="M330 230C300 190 360 150 330 110C310 80 350 60 380 40"/><path pathLength="1" class="h" style="--d:3" d="M392 30a18 18 0 1 0 .1 0"/>
+    <path pathLength="1" style="--d:4" d="M560 240C540 200 600 170 580 130C560 100 600 70 570 40"/><path pathLength="1" class="h" style="--d:5" d="M560 24a18 18 0 1 0 .1 0"/>
+    <path pathLength="1" style="--d:6" d="M780 40C830 70 760 110 810 150C830 175 790 210 770 240"/><path pathLength="1" class="h" style="--d:7" d="M770 24a18 18 0 1 0 .1 0"/>
+  </svg>
+</section>
+
+<section class="sheet" id="animation" style="--bg:var(--pear);--r:.4deg">
+  <i class="tape"></i>
+  <h2 class="ttl disp">animation</h2><span class="yr">2026</span>
+  <p class="hint">poco a poquito, a cut-paper walk. Pick a frame or press play.</p>
+  <div class="book">
+    <img id="fl" src="images/frame01.jpg" alt="Frame from the cut-paper animation poco a poquito">
+    <div class="ctl"><button id="pp" type="button">pause</button><input id="sc" type="range" min="1" max="27" value="1" aria-label="Frame"><output id="fo" for="sc">frame 1 of 27</output></div>
+    <div class="thumbs" id="th"></div>
+  </div>
+</section>
+
+<section class="sheet" id="visdev" style="--bg:var(--latte);--r:-.4deg">
+  <i class="tape"></i>
+  <h2 class="ttl disp">visual development</h2><span class="yr">2026</span>
+  <p class="hint">Color keys and tile studies.</p>
+  <div class="chips">
+    <div class="chip" style="--r:-3deg;background:#8b162b;color:#f9b6b8">Crimson Ink<small>#8B162B</small></div>
+    <div class="chip" style="--r:2deg;background:#f9b6b8">Dusty Rose<small>#F9B6B8</small></div>
+    <div class="chip" style="--r:-1deg;background:#f6f3cf">Cosmic Latte<small>#F6F3CF</small></div>
+    <div class="chip" style="--r:3deg;background:#c6b63b">Neon Pear<small>#C6B63B</small></div>
+    <div class="chip" style="--r:-2deg;background:#f37521;color:#f6f3cf">Burnt Sienna<small>#F37521</small></div>
+    <div class="chip" style="--r:1.5deg;background:#bad2e8">Arctic Blue<small>#BAD2E8</small></div>
+  </div>
+  <div class="mosaic" id="mos" aria-hidden="true"></div>
+</section>
+
+<section class="sheet" id="about" style="--bg:var(--arctic);--r:.5deg">
+  <i class="tape"></i>
+  <h2 class="ttl disp">about the artist!</h2>
+  <div class="about">
+    <div class="txt">
+      <p>Hi! My name is Ana Mijares :)</p>
+      <p>In love with the moving image, a great asset!</p>
+      <p>Rhode Island School of Design &amp; Brown University.</p>
+    </div>
+    <!-- Replace with <img src="images/ana.jpg" alt="Ana Mijares"> -->
+    <div class="frame-tile">add your portrait or photo-booth strip here</div>
+  </div>
+</section>
+
+<section class="sheet" id="contact" style="--bg:var(--rose);--r:-.5deg">
+  <i class="tape"></i>
+  <h2 class="ttl disp">contact me!</h2>
+  <div class="links">
+    <a href="mailto:amijares@risd.edu">amijares@risd.edu</a>
+    <a href="https://www.instagram.com/_anamations/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.linkedin.com/in/ana-mijares-art/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://vimeo.com/anamijares" target="_blank" rel="noopener">Vimeo</a>
+    <a href="https://docs.google.com/document/d/e/2PACX-1vRPDjIkgxJHFgFkGJO2gLb29ec1PRxEz6w9V6e-An2JYYa9OZiEH7vJ-oAJKNQZ2adomCVewHVmkgMS/pub" target="_blank" rel="noopener">CV</a>
+  </div>
+</section>
+<footer>ana mijares 2026, Rhode Island School of Design &amp; Brown University</footer>
+
+<script>
+(function(){
+  // papel picado flags
+  var cols=['#f37521','#f9b6b8','#c6b63b','#bad2e8','#8b162b','#f3b72b','#2f5fc4'],fl='';
+  for(var i=0;i<12;i++)fl+='<i class="flag" style="--c:'+cols[i%7]+';--d:'+(-i*.45)+'s"></i>';
+  document.getElementById('flags').innerHTML=fl;
+  // tile band + mosaic
+  var t='',m='';
+  for(i=0;i<12;i++)t+='<svg viewBox="0 0 100 100" style="--d:'+(i*.35)+'s"><use href="#t'+(i%4+1)+'"/></svg>';
+  for(i=0;i<16;i++)m+='<svg viewBox="0 0 100 100"><use href="#t'+((i*3+Math.floor(i/4))%4+1)+'"/></svg>';
+  document.getElementById('tiles').innerHTML=t;document.getElementById('mos').innerHTML=m;
+  // flipbook
+  var N=27,f=1,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,playing=!reduce;
+  var img=document.getElementById('fl'),sc=document.getElementById('sc'),fo=document.getElementById('fo'),pp=document.getElementById('pp'),th=document.getElementById('th'),ts=[];
+  function src(n){return 'images/frame'+(n<10?'0':'')+n+'.jpg'}
+  for(i=1;i<=N;i++){(function(n){var a=new Image();a.src=src(n);a.alt='Frame '+n;a.onclick=function(){playing=false;pp.textContent='play';show(n)};th.appendChild(a);ts.push(a)})(i)}
+  function show(n){f=n;img.src=src(n);sc.value=n;fo.textContent='frame '+n+' of '+N;for(var j=0;j<N;j++)ts[j].className=j===n-1?'on':''}
+  sc.addEventListener('input',function(){playing=false;pp.textContent='play';show(+sc.value)});
+  pp.addEventListener('click',function(){playing=!playing;pp.textContent=playing?'pause':'play'});
+  pp.textContent=playing?'pause':'play';show(1);
+  setInterval(function(){if(playing)show(f%N+1)},83);
+})();
+</script>
+</body>
+</html>
